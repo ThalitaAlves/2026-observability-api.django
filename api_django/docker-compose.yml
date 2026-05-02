@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    container_name:  api_django_db
+    restart: always
+    environment:
+      POSTGRES_DB:  api_django
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+    ports:
+      - "5432:5432"
+
+  web:
+    build: .               # Constrói Dockerfile do diretório atual
+    working_dir: /app      # Pasta de trabalho no container
+    volumes:
+      - .:/app             # Sincroniza pasta local com /app
+    ports:
+      - "8000:8000"        # Porta Django (local:container)
